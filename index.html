@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluasi Web SIMKEDA — UPT Bina Daksa Pasuruan</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:    #0F6E56;
+  --teal-lt: #E1F5EE;
+  --teal-md: #1D9E75;
+  --teal-dk: #085041;
+  --ink:     #1a2720;
+  --ink-2:   #3d4f48;
+  --ink-3:   #6b7f78;
+  --paper:   #f5f8f6;
+  --white:   #ffffff;
+  --border:  #dae8e2;
+  --accent:  #E1F5EE;
+  --warn:    #BA7517;
+  --warn-lt: #FAEEDA;
+  --danger:  #A32D2D;
+  --danger-lt:#FCEBEB;
+  --success: #0F6E56;
+  --success-lt:#E1F5EE;
+  --radius:  12px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.top-strip {
+  height: 5px;
+  background: linear-gradient(90deg, var(--teal-dk) 0%, var(--teal-md) 50%, #5DCAA5 100%);
+}
+
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 1rem;
+}
+.logo-area { display: flex; align-items: center; gap: 10px; }
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--teal);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-mark svg { width: 18px; height: 18px; }
+.logo-text { font-family: 'DM Serif Display', serif; font-size: 16px; color: var(--ink); letter-spacing: -0.01em; }
+.logo-sub { font-size: 11px; color: var(--ink-3); font-weight: 300; }
+.nav-tabs { display: flex; gap: 2px; }
+.nav-tab {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.nav-tab:hover { background: var(--accent); color: var(--teal); }
+.nav-tab.active { background: var(--teal); color: #fff; }
+
+.main { max-width: 900px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+
+.hero {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 220px; height: 100%;
+  background: linear-gradient(135deg, transparent 40%, var(--teal-lt) 100%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--teal-lt);
+  color: var(--teal-dk);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 0.75rem;
+}
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  color: var(--ink);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+  max-width: 500px;
+}
+.hero p { font-size: 14px; color: var(--ink-3); max-width: 480px; }
+.hero-meta {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+.hero-meta-item { font-size: 12px; color: var(--ink-3); }
+.hero-meta-item strong { color: var(--ink-2); font-weight: 500; }
+
+.form-section { margin-bottom: 2rem; }
+.section-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.section-num {
+  width: 28px; height: 28px;
+  background: var(--teal);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.section-score {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--teal);
+  background: var(--teal-lt);
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.q-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  transition: box-shadow 0.15s;
+}
+.q-card:hover { box-shadow: 0 2px 12px rgba(15,110,86,0.07); }
+.q-label { font-size: 14px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+.q-hint { font-size: 12px; color: var(--ink-3); margin-bottom: 12px; }
+
+.scale-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.scale-labels { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.scale-labels span { font-size: 11px; color: var(--ink-3); }
+.scale-btn {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.scale-btn:hover { border-color: var(--teal-md); background: var(--teal-lt); color: var(--teal-dk); }
+.scale-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+.scale-feedback { font-size: 12px; color: var(--teal); font-style: italic; margin-left: 4px; min-width: 140px; }
+
+.options-grid { display: flex; flex-direction: column; gap: 6px; }
+.opt-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: all 0.15s;
+  user-select: none;
+}
+.opt-item:hover { border-color: var(--teal-md); background: var(--teal-lt); }
+.opt-item.selected { border-color: var(--teal); background: var(--teal-lt); color: var(--teal-dk); font-weight: 500; }
+.opt-marker {
+  width: 16px; height: 16px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+  transition: all 0.15s;
+  position: relative;
+}
+.opt-marker.circle { border-radius: 50%; }
+.opt-marker.square { border-radius: 3px; }
+.opt-item.selected .opt-marker { border-color: var(--teal); background: var(--teal); }
+.opt-item.selected .opt-marker.circle::after {
+  content: '';
+  width: 7px; height: 7px;
+  background: #fff;
+  border-radius: 50%;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+}
+.opt-item.selected .opt-marker.square::after {
+  content: '✓';
+  font-size: 10px;
+  color: #fff;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  position: absolute;
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+.field input, .field select, .field textarea {
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background: var(--white);
+  transition: border-color 0.15s;
+  width: 100%;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--teal-md);
+}
+.field textarea { resize: vertical; min-height: 80px; }
+
+.submit-area { text-align: center; padding: 0.5rem 0 1rem; }
+.btn-submit {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 12px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.01em;
+}
+.btn-submit:hover { background: var(--teal-dk); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(15,110,86,0.2); }
+.btn-submit:active { transform: translateY(0); }
+.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem;
+  background: var(--teal-dk);
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 500;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s;
+  z-index: 999;
+  max-width: 300px;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+.progress-bar-wrap { margin-bottom: 2rem; }
+.progress-bar-track {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--teal-md), var(--teal-dk));
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.progress-label {
+  font-size: 11px;
+  color: var(--ink-3);
+  margin-top: 6px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.hidden { display: none; }
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+.metric-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.metric-card.m-teal::before { background: var(--teal); }
+.metric-card.m-blue::before { background: #378ADD; }
+.metric-card.m-amber::before { background: var(--warn); }
+.metric-card.m-pink::before { background: #D4537E; }
+.metric-card.m-purple::before { background: #534AB7; }
+.metric-val { font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--ink); line-height: 1; }
+.metric-lbl { font-size: 12px; color: var(--ink-3); margin-top: 6px; font-weight: 400; }
+.metric-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+.dash-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.dash-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.dash-card-title .dash-tag {
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--accent);
+  color: var(--teal);
+  padding: 2px 8px;
+  border-radius: 20px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hbar-wrap { display: flex; flex-direction: column; gap: 12px; }
+.hbar-row { display: flex; align-items: center; gap: 10px; }
+.hbar-lbl { font-size: 12px; color: var(--ink-2); width: 220px; flex-shrink: 0; line-height: 1.3; }
+.hbar-track { flex: 1; height: 24px; background: var(--paper); border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.hbar-fill {
+  height: 100%;
+  border-radius: 3px;
+  display: flex; align-items: center;
+  padding-left: 8px;
+  font-size: 11px; color: #fff; font-weight: 500;
+  transition: width 0.6s ease;
+  min-width: 2px;
+}
+.hbar-val { font-size: 12px; color: var(--ink-3); width: 60px; text-align: right; flex-shrink: 0; }
+
+.resp-table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--paper);
+  vertical-align: top;
+}
+tbody tr:hover td { background: var(--paper); }
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-good { background: var(--success-lt); color: var(--success); }
+.badge-mid  { background: var(--warn-lt);    color: var(--warn);    }
+.badge-low  { background: var(--danger-lt);  color: var(--danger);  }
+
+.error-box {
+  background: var(--danger-lt);
+  border: 1px solid #f0b8b8;
+  color: var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  margin-bottom: 1.5rem;
+}
+.success-msg {
+  background: var(--success-lt);
+  border: 1px solid #a8dfc9;
+  color: var(--teal-dk);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.success-msg h3 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.success-msg p { font-size: 13px; }
+
+/* Pin modal */
+.pin-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(15,30,25,0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+.pin-overlay.open { display: flex; }
+.pin-modal {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  width: 320px;
+  max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+.pin-modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.pin-modal p { font-size: 13px; color: var(--ink-3); margin-bottom: 1.25rem; }
+.pin-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 18px;
+  letter-spacing: 0.3em;
+  text-align: center;
+  font-family: 'DM Sans', sans-serif;
+  margin-bottom: 8px;
+}
+.pin-input:focus { outline: none; border-color: var(--teal); }
+.pin-error { font-size: 12px; color: var(--danger); min-height: 18px; margin-bottom: 12px; }
+.pin-actions { display: flex; gap: 8px; }
+.btn-pin {
+  flex: 1;
+  padding: 9px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-2);
+  transition: all 0.15s;
+}
+.btn-pin.primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn-pin.primary:hover { background: var(--teal-dk); }
+
+/* Loading overlay for rekap */
+.rekap-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  color: var(--ink-3);
+  gap: 1rem;
+}
+.spinner {
+  width: 32px; height: 32px;
+  border: 3px solid var(--border);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Info banner */
+.info-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #EEF4FF;
+  border: 1px solid #C7D9FF;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #2655B0;
+  margin-bottom: 1.5rem;
+}
+.info-banner svg { flex-shrink: 0; margin-top: 2px; }
+
+.btn-refresh {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  color: var(--ink-2);
+  transition: all 0.15s;
+}
+.btn-refresh:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-lt); }
+</style>
+</head>
+<body>
+<div class="top-strip"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-mark">
+        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="6" height="6" rx="1.5" fill="white"/>
+          <rect x="10" y="2" width="6" height="6" rx="1.5" fill="white" opacity=".7"/>
+          <rect x="2" y="10" width="6" height="6" rx="1.5" fill="white" opacity=".7"/>
+          <rect x="10" y="10" width="6" height="6" rx="1.5" fill="white" opacity=".5"/>
+        </svg>
+      </div>
+      <div>
+        <div class="logo-text">SIMKEDA</div>
+        <div class="logo-sub">UPT Bina Daksa Pasuruan</div>
+      </div>
+    </div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" id="tab-form" onclick="switchTab('form')">Formulir</button>
+      <button class="nav-tab" id="tab-rekap-trigger" onclick="openPinModal()">Rekapitulasi</button>
+    </nav>
+  </div>
+</header>
+
+<!-- PIN MODAL -->
+<div class="pin-overlay" id="pin-overlay" onclick="closePinIfBg(event)">
+  <div class="pin-modal">
+    <h3>🔒 Akses Rekapitulasi</h3>
+    <p>Halaman ini hanya untuk admin. Masukkan PIN untuk melanjutkan.</p>
+    <input class="pin-input" type="password" id="pin-input" maxlength="6" placeholder="••••"
+      onkeydown="if(event.key==='Enter')checkPin()">
+    <div class="pin-error" id="pin-error"></div>
+    <div class="pin-actions">
+      <button class="btn-pin" onclick="closePinModal()">Batal</button>
+      <button class="btn-pin primary" onclick="checkPin()">Masuk</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ════════════════════════════════════════
+     FORM VIEW
+════════════════════════════════════════ -->
+<main class="main" id="view-form">
+
+  <div class="hero">
+    <div class="hero-badge">
+      <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#0F6E56"/></svg>
+      Kegiatan 6 — Evaluasi SIMKEDA
+    </div>
+    <h1>Lembar Evaluasi Penggunaan Web SIMKEDA</h1>
+    <p>Bantu kami meningkatkan sistem dengan memberikan penilaian jujur berdasarkan pengalaman Anda menggunakan web SIMKEDA.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>Instansi:</strong> UPT Rehabilitasi Sosial Bina Daksa Pasuruan</div>
+      <div class="hero-meta-item"><strong>Periode:</strong> April 2026</div>
+      <div class="hero-meta-item"><strong>Durasi:</strong> ±5 menit</div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+    <div class="progress-label"><span id="progress-label">0 dari 10 pertanyaan skala dijawab</span><span id="progress-pct">0%</span></div>
+  </div>
+
+  <div id="error-box" class="error-box hidden"></div>
+  <div id="success-msg" class="success-msg hidden">
+    <h3>✅ Terima kasih atas penilaian Anda!</h3>
+    <p>Evaluasi berhasil disimpan ke database. Data Anda dapat dilihat di tab <strong>Rekapitulasi</strong>.</p>
+  </div>
+
+  <!-- IDENTITAS -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">I</div>
+      <div class="section-title">Identitas Responden</div>
+    </div>
+    <div class="q-card">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nama Petugas <span style="color:#A32D2D">*</span></label>
+          <input type="text" id="f-nama" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="field">
+          <label>Tanggal Evaluasi</label>
+          <input type="date" id="f-tgl">
+        </div>
+        <div class="field">
+          <label>Jabatan <span style="color:#A32D2D">*</span></label>
+          <select id="f-jabatan">
+            <option value="">— Pilih jabatan —</option>
+            <option>Kepala Seksi Pelayanan Sosial</option>
+            <option>Ka. Sub Bag. Tata Usaha</option>
+            <option>Pekerjaan Sosial Ahli Pertama</option>
+            <option>Pengolah Data dan Informasi</option>
+            <option>Pekerjaan Sosial Terampil</option>
+            <option>Penata Kelola Layanan Kesehatan</option>
+            <option>Pengelola Layanan Kesehatan</option>
+            <option>Operator Layanan Operasional</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Pengalaman Mengoperasikan Komputer</label>
+          <select id="f-pengalaman">
+            <option value="">— Pilih tingkat —</option>
+            <option>Pemula (baru belajar)</option>
+            <option>Dasar (bisa operasikan MS Office)</option>
+            <option>Menengah (terbiasa dengan sistem digital)</option>
+            <option>Mahir (terbiasa dengan berbagai aplikasi)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASPEK A -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">A</div>
+      <div class="section-title">Kemudahan Penggunaan Sistem</div>
+      <div class="section-score" id="sc-a">— / 5</div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">1. Saya dapat mengakses web SIMKEDA melalui peramban (browser) dengan mudah tanpa instalasi tambahan.</div>
+      <div class="q-hint">1 = Sangat sulit &nbsp;·&nbsp; 5 = Sangat mudah</div>
+      <div class="scale-labels"><span>Sangat sulit</span><span>Sangat mudah</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s1',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s1',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s1',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s1',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s1',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s1"></span>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">2. Tampilan antarmuka web SIMKEDA terlihat rapi, bersih, dan mudah dipahami.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s2',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s2',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s2',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s2',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s2',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s2"></span>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">3. Menu navigasi dan fitur-fitur SIMKEDA mudah saya temukan dan gunakan.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s3',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s3',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s3',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s3',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s3',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s3"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASPEK B -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">B</div>
+      <div class="section-title">Fungsionalitas Fitur</div>
+      <div class="section-score" id="sc-b">— / 5</div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">4. Fitur entri dan pengeditan data Penerima Manfaat berjalan dengan baik dan akurat.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s4',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s4',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s4',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s4',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s4',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s4"></span>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">5. Fitur pencarian data Penerima Manfaat memberikan hasil yang cepat dan tepat.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s5',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s5',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s5',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s5',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s5',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s5"></span>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">6. Fitur cetak laporan bulanan dalam format PDF dapat digunakan dengan baik dan hasilnya sesuai.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s6',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s6',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s6',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s6',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s6',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s6"></span>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">7. Dashboard visualisasi data membantu saya memantau kondisi seluruh Penerima Manfaat secara keseluruhan.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s7',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s7',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s7',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s7',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s7',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s7"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASPEK C -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">C</div>
+      <div class="section-title">Manfaat &amp; Dampak Terhadap Pekerjaan</div>
+      <div class="section-score" id="sc-c">— / 5</div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">8. Penggunaan SIMKEDA membantu saya bekerja lebih efisien dibandingkan pencatatan manual sebelumnya.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s8',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s8',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s8',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s8',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s8',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s8"></span>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">9. Saya merasa data kesehatan Penerima Manfaat lebih terorganisir dan mudah diakses dengan SIMKEDA.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s9',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s9',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s9',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s9',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s9',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s9"></span>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">10. Saya berniat untuk menggunakan SIMKEDA secara rutin dalam kegiatan pelayanan kesehatan sehari-hari.</div>
+      <div class="q-hint">1 = Sangat tidak setuju &nbsp;·&nbsp; 5 = Sangat setuju</div>
+      <div class="scale-labels"><span>Tidak setuju</span><span>Sangat setuju</span></div>
+      <div class="scale-wrap">
+        <button class="scale-btn" onclick="setScale('s10',1,this)">1</button>
+        <button class="scale-btn" onclick="setScale('s10',2,this)">2</button>
+        <button class="scale-btn" onclick="setScale('s10',3,this)">3</button>
+        <button class="scale-btn" onclick="setScale('s10',4,this)">4</button>
+        <button class="scale-btn" onclick="setScale('s10',5,this)">5</button>
+        <span class="scale-feedback" id="fb-s10"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASPEK D -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">D</div>
+      <div class="section-title">Sosialisasi &amp; Pelatihan</div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">11. Bagaimana penilaian Anda terhadap kejelasan materi sosialisasi SIMKEDA yang disampaikan?</div>
+      <div class="options-grid" id="rg-s11">
+        <div class="opt-item" onclick="setRadio('s11','Sangat mudah dipahami',this,this.parentElement)"><span class="opt-marker circle"></span>Sangat mudah dipahami</div>
+        <div class="opt-item" onclick="setRadio('s11','Mudah dipahami',this,this.parentElement)"><span class="opt-marker circle"></span>Mudah dipahami</div>
+        <div class="opt-item" onclick="setRadio('s11','Cukup mudah dipahami',this,this.parentElement)"><span class="opt-marker circle"></span>Cukup mudah dipahami</div>
+        <div class="opt-item" onclick="setRadio('s11','Sulit dipahami',this,this.parentElement)"><span class="opt-marker circle"></span>Sulit dipahami</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">12. Panduan penggunaan SIMKEDA yang diberikan sudah lengkap dan cukup jelas sebagai panduan operasional?</div>
+      <div class="options-grid" id="rg-s12">
+        <div class="opt-item" onclick="setRadio('s12','Sangat lengkap dan jelas',this,this.parentElement)"><span class="opt-marker circle"></span>Sangat lengkap dan jelas</div>
+        <div class="opt-item" onclick="setRadio('s12','Lengkap dan jelas',this,this.parentElement)"><span class="opt-marker circle"></span>Lengkap dan jelas</div>
+        <div class="opt-item" onclick="setRadio('s12','Cukup lengkap',this,this.parentElement)"><span class="opt-marker circle"></span>Cukup lengkap</div>
+        <div class="opt-item" onclick="setRadio('s12','Kurang lengkap',this,this.parentElement)"><span class="opt-marker circle"></span>Kurang lengkap</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">13. Fitur SIMKEDA yang paling sering Anda gunakan <em>(boleh pilih lebih dari satu)</em></div>
+      <div class="options-grid" id="cg-s13">
+        <div class="opt-item" onclick="toggleCheck('s13','Data Penerima Manfaat',this)"><span class="opt-marker square"></span>Data Penerima Manfaat</div>
+        <div class="opt-item" onclick="toggleCheck('s13','Pemeriksaan berkala',this)"><span class="opt-marker square"></span>Pemeriksaan berkala</div>
+        <div class="opt-item" onclick="toggleCheck('s13','Antrian harian',this)"><span class="opt-marker square"></span>Antrian harian</div>
+        <div class="opt-item" onclick="toggleCheck('s13','Penanganan insidental',this)"><span class="opt-marker square"></span>Penanganan insidental</div>
+        <div class="opt-item" onclick="toggleCheck('s13','Laporan bulanan (PDF)',this)"><span class="opt-marker square"></span>Laporan bulanan (PDF)</div>
+        <div class="opt-item" onclick="toggleCheck('s13','Dashboard visualisasi',this)"><span class="opt-marker square"></span>Dashboard visualisasi</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">14. Kendala yang Anda alami saat menggunakan SIMKEDA <em>(boleh pilih lebih dari satu)</em></div>
+      <div class="options-grid" id="cg-s14">
+        <div class="opt-item" onclick="toggleCheck('s14','Tidak ada kendala',this)"><span class="opt-marker square"></span>Tidak ada kendala</div>
+        <div class="opt-item" onclick="toggleCheck('s14','Koneksi internet lambat',this)"><span class="opt-marker square"></span>Koneksi internet lambat</div>
+        <div class="opt-item" onclick="toggleCheck('s14','Tampilan kurang responsif di HP',this)"><span class="opt-marker square"></span>Tampilan kurang responsif di HP</div>
+        <div class="opt-item" onclick="toggleCheck('s14','Fitur tertentu tidak berfungsi',this)"><span class="opt-marker square"></span>Fitur tertentu tidak berfungsi</div>
+        <div class="opt-item" onclick="toggleCheck('s14','Proses loading lama',this)"><span class="opt-marker square"></span>Proses loading lama</div>
+        <div class="opt-item" onclick="toggleCheck('s14','Sulit dioperasikan',this)"><span class="opt-marker square"></span>Sulit dioperasikan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASPEK E -->
+  <div class="form-section">
+    <div class="section-head">
+      <div class="section-num">E</div>
+      <div class="section-title">Penilaian Keseluruhan</div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">15. Secara keseluruhan, bagaimana penilaian Anda terhadap web SIMKEDA?</div>
+      <div class="options-grid" id="rg-s15">
+        <div class="opt-item" onclick="setRadio('s15','Sangat baik — Sistem berjalan optimal dan sangat membantu',this,this.parentElement)"><span class="opt-marker circle"></span>Sangat baik — Sistem berjalan optimal dan sangat membantu</div>
+        <div class="opt-item" onclick="setRadio('s15','Baik — Sistem berjalan baik dengan beberapa catatan minor',this,this.parentElement)"><span class="opt-marker circle"></span>Baik — Sistem berjalan baik dengan beberapa catatan minor</div>
+        <div class="opt-item" onclick="setRadio('s15','Cukup — Sistem berjalan namun masih banyak yang perlu diperbaiki',this,this.parentElement)"><span class="opt-marker circle"></span>Cukup — Sistem berjalan namun masih banyak yang perlu diperbaiki</div>
+        <div class="opt-item" onclick="setRadio('s15','Kurang — Sistem belum memenuhi kebutuhan operasional',this,this.parentElement)"><span class="opt-marker circle"></span>Kurang — Sistem belum memenuhi kebutuhan operasional</div>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-label">Saran &amp; Masukan (opsional)</div>
+      <div class="q-hint">Tuliskan saran atau masukan Anda untuk pengembangan SIMKEDA ke depan.</div>
+      <div class="field">
+        <textarea id="f-saran" placeholder="Tuliskan saran Anda di sini…" rows="4"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="submit-area">
+    <button class="btn-submit" id="btn-kirim" onclick="submitForm()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8L2 2l2.5 6L2 14l12-6z" fill="white"/></svg>
+      Kirim Evaluasi
+    </button>
+  </div>
+
+</main>
+
+<!-- ════════════════════════════════════════
+     REKAP VIEW
+════════════════════════════════════════ -->
+<main class="main hidden" id="view-rekap">
+
+  <div class="hero">
+    <div class="hero-badge">
+      <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#0F6E56"/></svg>
+      Dashboard Admin
+    </div>
+    <h1>Rekapitulasi Hasil Evaluasi</h1>
+    <p>Ringkasan seluruh respons evaluasi yang telah masuk dari semua perangkat.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>Sumber data:</strong> Google Sheets (real-time)</div>
+      <div class="hero-meta-item"><strong>Update:</strong> <span id="rekap-lastupdate">—</span></div>
+    </div>
+  </div>
+
+  <div id="rekap-loading" class="rekap-loading">
+    <div class="spinner"></div>
+    <span>Memuat data dari Google Sheets…</span>
+  </div>
+
+  <div id="rekap-empty" class="hidden" style="text-align:center;padding:3rem;color:var(--ink-3);">
+    <p style="font-size:15px;margin-bottom:8px">Belum ada data evaluasi yang masuk.</p>
+    <p style="font-size:13px">Data akan muncul setelah responden mengisi formulir.</p>
+  </div>
+
+  <div id="rekap-content" class="hidden">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:1rem;gap:8px;">
+      <button class="btn-refresh" onclick="loadRekapFromSheets()">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M11 6.5A4.5 4.5 0 112 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M11 3v3.5H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Refresh
+      </button>
+    </div>
+
+    <div id="metric-grid" class="metric-grid"></div>
+
+    <div class="dash-card">
+      <div class="dash-card-title">Rata-rata per Aspek <span class="dash-tag">Dari 5.00</span></div>
+      <div id="chart-aspek"></div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-title">Rata-rata per Butir Pertanyaan <span class="dash-tag">Skala 1–5</span></div>
+      <div id="chart-butir"></div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-title">Penilaian Keseluruhan</div>
+      <div id="chart-overall"></div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-title">Fitur Paling Sering Digunakan</div>
+      <div id="chart-fitur"></div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-title">Kendala yang Dilaporkan</div>
+      <div id="chart-kendala"></div>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-card-title">Daftar Responden</div>
+      <div class="resp-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nama &amp; Jabatan</th>
+              <th>Tanggal</th>
+              <th>Skor</th>
+              <th>Penilaian</th>
+              <th>Saran</th>
+            </tr>
+          </thead>
+          <tbody id="resp-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ════════════════════════════════════════════════════════
+//  KONFIGURASI — GANTI NILAI INI
+// ════════════════════════════════════════════════════════
+
+// URL Google Apps Script Web App (langkah setup ada di bawah)
+var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzj-dmKBZ7jG03kx46797miS8ceU7Ko2FRWX09BKq1S89PlzKaPeK8teNALi32VS_3N/exec';
+
+// PIN admin untuk akses halaman Rekapitulasi
+var ADMIN_PIN = '2026';
+
+// ════════════════════════════════════════════════════════
+
+var fd = {};
+var scaleWords = ['','Sangat tidak setuju','Tidak setuju','Cukup setuju','Setuju','Sangat setuju'];
+
+// ── TAB SWITCH ──
+function switchTab(tab) {
+  document.getElementById('tab-form').classList.toggle('active', tab === 'form');
+  var tabRekap = document.getElementById('tab-rekap-trigger');
+  if (tabRekap) tabRekap.classList.toggle('active', tab === 'rekap');
+  document.getElementById('view-form').classList.toggle('hidden', tab !== 'form');
+  document.getElementById('view-rekap').classList.toggle('hidden', tab !== 'rekap');
+  if (tab === 'rekap') loadRekapFromSheets();
+}
+
+// ── PIN ADMIN ──
+function openPinModal() {
+  document.getElementById('pin-input').value = '';
+  document.getElementById('pin-error').textContent = '';
+  document.getElementById('pin-overlay').classList.add('open');
+  setTimeout(function(){ document.getElementById('pin-input').focus(); }, 150);
+}
+
+function closePinModal() {
+  document.getElementById('pin-overlay').classList.remove('open');
+}
+
+function closePinIfBg(e) {
+  if (e.target === document.getElementById('pin-overlay')) closePinModal();
+}
+
+function checkPin() {
+  var entered = document.getElementById('pin-input').value.trim();
+  if (entered === ADMIN_PIN) {
+    closePinModal();
+    switchTab('rekap');
+  } else {
+    document.getElementById('pin-error').textContent = 'PIN salah. Coba lagi.';
+    document.getElementById('pin-input').value = '';
+    document.getElementById('pin-input').focus();
+  }
+}
+
+// ── SCALE ──
+function setScale(key, val, btn) {
+  fd[key] = val;
+  btn.closest('.scale-wrap').querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('fb-' + key).textContent = scaleWords[val];
+  updateSectionScores();
+  updateProgress();
+}
+
+// ── RADIO ──
+function setRadio(key, val, el, parent) {
+  fd[key] = val;
+  parent.querySelectorAll('.opt-item').forEach(o => {
+    o.classList.remove('selected');
+    o.querySelector('.opt-marker').classList.remove('filled');
+  });
+  el.classList.add('selected');
+}
+
+// ── CHECKBOX ──
+function toggleCheck(key, val, el) {
+  if (!fd[key]) fd[key] = [];
+  var idx = fd[key].indexOf(val);
+  if (idx === -1) { fd[key].push(val); el.classList.add('selected'); }
+  else { fd[key].splice(idx, 1); el.classList.remove('selected'); }
+}
+
+// ── SECTION SCORES ──
+function avg(arr) { return arr.length ? arr.reduce((s, x) => s + x, 0) / arr.length : 0; }
+
+function updateSectionScores() {
+  var a = ['s1','s2','s3'].map(k => fd[k]).filter(Boolean);
+  var b = ['s4','s5','s6','s7'].map(k => fd[k]).filter(Boolean);
+  var c = ['s8','s9','s10'].map(k => fd[k]).filter(Boolean);
+  document.getElementById('sc-a').textContent = a.length ? avg(a).toFixed(1) + ' / 5' : '— / 5';
+  document.getElementById('sc-b').textContent = b.length ? avg(b).toFixed(1) + ' / 5' : '— / 5';
+  document.getElementById('sc-c').textContent = c.length ? avg(c).toFixed(1) + ' / 5' : '— / 5';
+}
+
+// ── PROGRESS ──
+function updateProgress() {
+  var keys = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
+  var answered = keys.filter(k => fd[k]).length;
+  var pct = Math.round(answered / 10 * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = answered + ' dari 10 pertanyaan skala dijawab';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+// ── SUBMIT ──
+async function submitForm() {
+  var nama = document.getElementById('f-nama').value.trim();
+  var jabatan = document.getElementById('f-jabatan').value;
+  var missing = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'].filter(k => !fd[k]);
+  var errBox = document.getElementById('error-box');
+
+  if (!nama || !jabatan) {
+    errBox.textContent = 'Mohon lengkapi nama dan jabatan terlebih dahulu.';
+    errBox.classList.remove('hidden');
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (missing.length > 0) {
+    errBox.textContent = 'Masih terdapat ' + missing.length + ' pertanyaan skala (1–5) yang belum dijawab.';
+    errBox.classList.remove('hidden');
+    errBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (false) {
+    errBox.textContent = '⚠️ URL Apps Script belum dikonfigurasi. Hubungi admin untuk setup Google Sheets.';
+    errBox.classList.remove('hidden');
+    return;
+  }
+
+  errBox.classList.add('hidden');
+  var nums = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'].map(k => fd[k]);
+  var total = nums.reduce((s, x) => s + x, 0);
+
+  var entry = {
+    nama, jabatan,
+    tgl: document.getElementById('f-tgl').value || new Date().toLocaleDateString('id-ID'),
+    pengalaman: document.getElementById('f-pengalaman').value,
+    s1:fd.s1, s2:fd.s2, s3:fd.s3, s4:fd.s4, s5:fd.s5,
+    s6:fd.s6, s7:fd.s7, s8:fd.s8, s9:fd.s9, s10:fd.s10,
+    s11:fd.s11||'', s12:fd.s12||'',
+    s13:(fd.s13||[]).join('; '),
+    s14:(fd.s14||[]).join('; '),
+    s15:fd.s15||'',
+    saran: document.getElementById('f-saran').value.trim(),
+    total
+  };
+
+  // Kirim ke Google Sheets
+  var btn = document.getElementById('btn-kirim');
+  btn.disabled = true;
+  btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;margin-right:8px"></div>Menyimpan…';
+
+  try {
+    var resp = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify(entry)
+    });
+    var result = await resp.json();
+    if (result.status === 'ok') {
+      document.getElementById('success-msg').classList.remove('hidden');
+      document.getElementById('success-msg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Evaluasi berhasil disimpan!');
+      resetForm();
+    } else {
+      throw new Error(result.message || 'Gagal menyimpan');
+    }
+  } catch (err) {
+    errBox.textContent = 'Gagal menyimpan data: ' + err.message + '. Pastikan koneksi internet aktif.';
+    errBox.classList.remove('hidden');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M14 8L2 2l2.5 6L2 14l12-6z" fill="white"/></svg>Kirim Evaluasi';
+  }
+}
+
+// ── RESET ──
+function resetForm() {
+  fd = {};
+  ['f-nama','f-tgl','f-saran'].forEach(id => document.getElementById(id).value = '');
+  ['f-jabatan','f-pengalaman'].forEach(id => document.getElementById(id).value = '');
+  document.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.opt-item').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.scale-feedback').forEach(s => s.textContent = '');
+  ['sc-a','sc-b','sc-c'].forEach(id => document.getElementById(id).textContent = '— / 5');
+  updateProgress();
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── LOAD DATA FROM SHEETS ──
+async function loadRekapFromSheets() {
+  if (false) {
+    document.getElementById('rekap-loading').classList.add('hidden');
+    document.getElementById('rekap-empty').classList.remove('hidden');
+    document.getElementById('rekap-empty').innerHTML = '<p style="font-size:15px;color:var(--danger)">⚠️ URL Apps Script belum dikonfigurasi.</p><p style="font-size:13px;margin-top:8px">Ikuti panduan setup di bawah ini untuk menghubungkan Google Sheets.</p>';
+    return;
+  }
+
+  document.getElementById('rekap-loading').classList.remove('hidden');
+  document.getElementById('rekap-empty').classList.add('hidden');
+  document.getElementById('rekap-content').classList.add('hidden');
+
+  try {
+    var resp = await fetch(APPS_SCRIPT_URL + '?action=get');
+    var data = await resp.json();
+    var responses = data.rows || [];
+
+    document.getElementById('rekap-loading').classList.add('hidden');
+    document.getElementById('rekap-lastupdate').textContent = new Date().toLocaleTimeString('id-ID');
+
+    if (responses.length === 0) {
+      document.getElementById('rekap-empty').classList.remove('hidden');
+      return;
+    }
+
+    document.getElementById('rekap-content').classList.remove('hidden');
+    renderRekap(responses);
+  } catch (err) {
+    document.getElementById('rekap-loading').classList.add('hidden');
+    document.getElementById('rekap-empty').classList.remove('hidden');
+    document.getElementById('rekap-empty').innerHTML = '<p style="font-size:15px;color:var(--danger)">Gagal memuat data: ' + err.message + '</p>';
+  }
+}
+
+// ── HBAR ──
+function makeHBars(containerId, items, maxVal, color) {
+  var html = '<div class="hbar-wrap">';
+  items.forEach(item => {
+    var pct = maxVal > 0 ? Math.round(item.val / maxVal * 100) : 0;
+    html += `<div class="hbar-row">
+      <div class="hbar-lbl">${item.label}</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${color}">${pct > 18 ? item.display : ''}</div></div>
+      <div class="hbar-val">${item.display}</div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById(containerId).innerHTML = html;
+}
+
+// ── RENDER REKAP ──
+function renderRekap(responses) {
+  var n = responses.length;
+
+  var totalAvg = avg(responses.map(r => r.total / 10));
+  var sA = avg(responses.map(r => (r.s1+r.s2+r.s3)/3));
+  var sB = avg(responses.map(r => (r.s4+r.s5+r.s6+r.s7)/4));
+  var sC = avg(responses.map(r => (r.s8+r.s9+r.s10)/3));
+
+  function badge(sc) {
+    var v = parseFloat(sc);
+    if (v >= 4.0) return 'badge-good';
+    if (v >= 3.0) return 'badge-mid';
+    return 'badge-low';
+  }
+
+  function metric(val, lbl, sub, cls) {
+    return `<div class="metric-card ${cls}"><div class="metric-val">${val}</div><div class="metric-lbl">${lbl}</div>${sub ? '<div class="metric-sub">'+sub+'</div>' : ''}</div>`;
+  }
+
+  document.getElementById('metric-grid').innerHTML =
+    metric(n, 'Total Responden', '', 'm-teal') +
+    metric(totalAvg.toFixed(2), 'Rata-rata skor', 'dari 5.00', 'm-blue') +
+    metric(sA.toFixed(2), 'Kemudahan penggunaan', 'Aspek A', 'm-amber') +
+    metric(sB.toFixed(2), 'Fungsionalitas', 'Aspek B', 'm-pink') +
+    metric(sC.toFixed(2), 'Manfaat & dampak', 'Aspek C', 'm-purple');
+
+  makeHBars('chart-aspek', [
+    {label:'A. Kemudahan penggunaan', val:sA, display:sA.toFixed(2)+'/5'},
+    {label:'B. Fungsionalitas fitur',  val:sB, display:sB.toFixed(2)+'/5'},
+    {label:'C. Manfaat & dampak',      val:sC, display:sC.toFixed(2)+'/5'},
+  ], 5, '#0F6E56');
+
+  var butirKeys = ['s1','s2','s3','s4','s5','s6','s7','s8','s9','s10'];
+  var butirLabels = [
+    '1. Akses mudah via browser','2. Antarmuka rapi & jelas','3. Navigasi mudah ditemukan',
+    '4. Entri data akurat','5. Pencarian cepat & tepat','6. Cetak laporan PDF',
+    '7. Dashboard visualisasi','8. Lebih efisien dari manual','9. Data lebih terorganisir','10. Niat pakai rutin'
+  ];
+  makeHBars('chart-butir',
+    butirKeys.map((k,i) => { var v=avg(responses.map(r=>r[k])); return {label:butirLabels[i],val:v,display:v.toFixed(2)}; }),
+    5, '#1D9E75');
+
+  var ovCounts = {};
+  responses.forEach(r => { if (r.s15) { var k=r.s15.split('—')[0].trim(); ovCounts[k]=(ovCounts[k]||0)+1; } });
+  var ovKeys = ['Sangat baik','Baik','Cukup','Kurang'];
+  var ovColors = {'Sangat baik':'#0F6E56','Baik':'#1D9E75','Cukup':'#BA7517','Kurang':'#A32D2D'};
+  var html = '<div class="hbar-wrap">';
+  ovKeys.forEach(k => {
+    var v = ovCounts[k]||0;
+    var pct = n > 0 ? Math.round(v/n*100) : 0;
+    html += `<div class="hbar-row"><div class="hbar-lbl">${k}</div>
+      <div class="hbar-track"><div class="hbar-fill" style="width:${pct}%;background:${ovColors[k]}">${pct>18?v+' responden':''}</div></div>
+      <div class="hbar-val">${v} (${pct}%)</div></div>`;
+  });
+  html += '</div>';
+  document.getElementById('chart-overall').innerHTML = html;
+
+  // Fitur & Kendala — data sudah berupa string dipisah "; "
+  function countFromString(key) {
+    var c = {};
+    responses.forEach(r => {
+      if (r[key]) r[key].split('; ').filter(Boolean).forEach(v => { c[v]=(c[v]||0)+1; });
+    });
+    return c;
+  }
+
+  var fitur = countFromString('s13');
+  var fiturItems = Object.keys(fitur).sort((a,b)=>fitur[b]-fitur[a]).map(k=>({label:k,val:fitur[k],display:fitur[k]+' orang'}));
+  if (fiturItems.length) makeHBars('chart-fitur', fiturItems, Math.max(...Object.values(fitur)), '#534AB7');
+  else document.getElementById('chart-fitur').innerHTML = '<p style="color:var(--ink-3);font-size:13px">Belum ada data</p>';
+
+  var kendala = countFromString('s14');
+  var kendalaItems = Object.keys(kendala).sort((a,b)=>kendala[b]-kendala[a]).map(k=>({label:k,val:kendala[k],display:kendala[k]+' orang'}));
+  if (kendalaItems.length) makeHBars('chart-kendala', kendalaItems, Math.max(...Object.values(kendala)), '#D4537E');
+  else document.getElementById('chart-kendala').innerHTML = '<p style="color:var(--ink-3);font-size:13px">Tidak ada kendala dilaporkan</p>';
+
+  var tbody = document.getElementById('resp-tbody');
+  tbody.innerHTML = responses.map((r,i) => {
+    var sc = (r.total/10).toFixed(1);
+    var ov = (r.s15||'').split('—')[0].trim() || '–';
+    var ovBadge = (ov==='Sangat baik'||ov==='Baik') ? 'badge-good' : ov==='Cukup' ? 'badge-mid' : 'badge-low';
+    return `<tr>
+      <td style="color:var(--ink-3);font-size:12px">${i+1}</td>
+      <td><strong style="font-weight:500">${r.nama}</strong><br><span style="font-size:11px;color:var(--ink-3)">${r.jabatan}</span></td>
+      <td style="font-size:12px;color:var(--ink-3)">${r.tgl}</td>
+      <td><span class="badge ${badge(sc)}">${sc}/5</span></td>
+      <td><span class="badge ${ovBadge}">${ov}</span></td>
+      <td style="font-size:12px;color:var(--ink-3);max-width:180px">${r.saran||'–'}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── INIT ──
+document.getElementById('f-tgl').value = new Date().toISOString().split('T')[0];
+updateProgress();
+</script>
+
+<!-- ════════════════════════════════════════
+     PANDUAN SETUP GOOGLE APPS SCRIPT
+════════════════════════════════════════ -->
+<!--
+===========================================================
+  PANDUAN SETUP (baca sebelum deploy)
+===========================================================
+
+Masalah sebelumnya: data disimpan di localStorage (penyimpanan
+lokal browser), sehingga hanya bisa dilihat di device yang
+mengisinya saja. Sekarang data dikirim ke Google Sheets
+sehingga bisa diakses dari semua perangkat.
+
+LANGKAH-LANGKAH SETUP:
+─────────────────────────────────────────────────────────
+
+1. BUKA GOOGLE SHEETS Anda:
+   https://docs.google.com/spreadsheets/d/1vPMprVvtveLu3qGg1myydyhDoYpvSgR9rUNo3JUB-js/
+
+2. BUAT SHEET BARU bernama "Evaluasi" (jika belum ada)
+   dengan header di baris 1 persis seperti ini:
+   Timestamp | Nama | Jabatan | Tanggal | Pengalaman |
+   S1 | S2 | S3 | S4 | S5 | S6 | S7 | S8 | S9 | S10 |
+   S11 | S12 | S13 | S14 | S15 | Saran | Total
+
+3. BUKA Apps Script:
+   Di Google Sheets → menu Extensions → Apps Script
+
+4. HAPUS semua kode yang ada, GANTI dengan kode berikut:
+
+─── SALIN KODE APPS SCRIPT INI ───────────────────────────
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.openById('1vPMprVvtveLu3qGg1myydyhDoYpvSgR9rUNo3JUB-js')
+                .getSheetByName('Evaluasi');
+  var d = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    new Date(), d.nama, d.jabatan, d.tgl, d.pengalaman,
+    d.s1, d.s2, d.s3, d.s4, d.s5,
+    d.s6, d.s7, d.s8, d.s9, d.s10,
+    d.s11, d.s12, d.s13, d.s14, d.s15,
+    d.saran, d.total
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({status:'ok'}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.openById('1vPMprVvtveLu3qGg1myydyhDoYpvSgR9rUNo3JUB-js')
+                .getSheetByName('Evaluasi');
+  var data = sheet.getDataRange().getValues();
+  var headers = data[0];
+  var rows = data.slice(1).map(function(row) {
+    var obj = {};
+    headers.forEach(function(h, i) { obj[h.toLowerCase().replace(/ /g,'_')] = row[i]; });
+    // Normalisasi field
+    return {
+      nama: obj['nama'] || '',
+      jabatan: obj['jabatan'] || '',
+      tgl: obj['tanggal'] || '',
+      s1: Number(obj['s1']), s2: Number(obj['s2']), s3: Number(obj['s3']),
+      s4: Number(obj['s4']), s5: Number(obj['s5']), s6: Number(obj['s6']),
+      s7: Number(obj['s7']), s8: Number(obj['s8']), s9: Number(obj['s9']),
+      s10: Number(obj['s10']),
+      s11: obj['s11'] || '', s12: obj['s12'] || '',
+      s13: obj['s13'] || '', s14: obj['s14'] || '', s15: obj['s15'] || '',
+      saran: obj['saran'] || '',
+      total: Number(obj['total'])
+    };
+  }).filter(function(r){ return r.nama; });
+  return ContentService.createTextOutput(JSON.stringify({status:'ok', rows: rows}))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+─── AKHIR KODE APPS SCRIPT ───────────────────────────────
+
+5. KLIK tombol "Save" (ikon floppy disk)
+
+6. DEPLOY sebagai Web App:
+   → Klik "Deploy" → "New deployment"
+   → Type: "Web app"
+   → Execute as: "Me"
+   → Who has access: "Anyone"  ← PENTING
+   → Klik "Deploy"
+   → COPY URL yang muncul (bentuknya: https://script.google.com/macros/s/…/exec)
+
+7. TEMPEL URL tersebut di baris ini di HTML:
+   var APPS_SCRIPT_URL = 'TEMPEL_URL_DI_SINI';
+
+8. Simpan file HTML dan buka di browser. Selesai!
+
+CATATAN:
+- Setiap kali Anda UBAH kode Apps Script, Anda harus
+  Deploy ulang sebagai "New deployment" baru.
+- Rekapitulasi sekarang memuat data langsung dari Sheets,
+  bisa dibuka dari perangkat manapun.
+===========================================================
+-->
+
+</body>
+</html>
